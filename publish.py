@@ -73,7 +73,7 @@ def main():
     publish_count_input = input(
         f"\n>>> 请输入本次要发布的章节数量（1-{total_chapters}），直接回车则发布全部："
     ).strip()
-    
+
     if publish_count_input == "":
         publish_count = total_chapters
         print(f"    -> 将发布全部 {publish_count} 章")
@@ -104,7 +104,7 @@ def main():
     volume_input = input(
         ">>> 请输入本次发布的章节属于第几卷（如 2、3），直接回车则不执行切换分卷操作："
     ).strip()
-    
+
     volume_num = None  # None 表示不切换分卷
     volume_name = None
     
@@ -453,12 +453,12 @@ def main():
                     try:
                         # 闯关拦截 2：内容风险检测弹窗 -> 必须秒破
                         # 严格先探明存在此风险询问文案
-                        risk_txt = editor_page.get_by_text("内容风险检测", exact=False).last
+                        risk_txt = editor_page.get_by_text("请选择内容检测方式", exact=False).last
                         risk_txt.wait_for(state="visible", timeout=2000)
                         
                         editor_page.wait_for_timeout(500) # 等待弹窗进入视野
                         
-                        cancel_risk_btn = editor_page.get_by_role("button", name="取消").last
+                        cancel_risk_btn = editor_page.get_by_role("button", name="仅基础检测").last
                         cancel_risk_btn.wait_for(state="visible", timeout=2000)
                         print("    - 触发内容风险检测弹窗，为了不浪费检测次数，点击【取消】...")
                         cancel_risk_btn.click(force=True)
